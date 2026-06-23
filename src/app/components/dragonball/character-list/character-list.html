@@ -1,0 +1,18 @@
+<h3>{{ listName() }}</h3>
+<ul>
+  @for (personaje of characters(); track personaje.id; let idx = $index) {
+    @if (personaje.powerLevel < 10000) {
+      <li>
+        <span>{{ idx }} - {{ personaje.name }}</span>
+        <strong
+          [class.text-danger]="personaje.powerLevel > 9000"
+          [class.text-primary]="personaje.powerLevel < 9000"
+        >
+          ({{ personaje.powerLevel }})</strong
+        >
+      </li>
+    } @else {
+      <li><strong>Aqui no hay nadie</strong></li>
+    }
+  }
+</ul>
