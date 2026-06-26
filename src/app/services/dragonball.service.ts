@@ -1,14 +1,22 @@
 import { Character } from './../interfaces/character.interface';
-import { Injectable, signal } from '@angular/core';
+import { effect, Injectable, signal } from '@angular/core';
+
+function loadFromLocalStorage(): Character[] {
+  const characters = localStorage.getItem('characters');
+
+  return characters ? JSON.parse(characters) : [];
+  return [];
+}
 
 @Injectable({
   providedIn: 'root',
 })
 export class DragonballService {
-  characters = signal<Character[]>([
-    { id: 1, name: 'Goku', powerLevel: 9010 },
-    { id: 2, name: 'Vegeta', powerLevel: 8000 },
-  ]);
+  characters = signal<Character[]>(loadFromLocalStorage());
+
+  saveToLocalStorage = effect(() => {
+    localStorage.setItem('characters', JSON.stringify(this.characters()));
+  });
 
   addCharacter(character: Character) {
     this.characters.update((list) => [...list, character]);
